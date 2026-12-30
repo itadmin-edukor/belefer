@@ -1,0 +1,10 @@
+{
+  "name": "belefer-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Belefér: fotóelemző végpont (képet nem tárol, naplóba nem ír ételt vagy képet)",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test test.js" },
+  "dependencies": { "@anthropic-ai/sdk": "1.25.0" }
+}

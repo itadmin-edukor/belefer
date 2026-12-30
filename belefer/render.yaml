@@ -1,0 +1,21 @@
+# Render Blueprint – Belefér családi tesztváltozat (egy webszolgáltatás: app + fotóelemzés)
+services:
+  - type: web
+    name: belefer
+    runtime: node
+    plan: starter            # ~7 $/hó, nem alszik el. A "free" csomag 15 perc után elalszik (első fotó lassú).
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: BELEFER_HOST
+        value: 0.0.0.0
+      - key: BELEFER_MODEL
+        value: claude-opus-5-6
+      - key: BELEFER_DAILY_LIMIT
+        value: "300"
+      - key: BELEFER_ALLOWED_ORIGIN
+        sync: false          # a Render kérdezi: pl. https://belefer.hu,https://belefer.onrender.com
+      - key: ANTHROPIC_API_KEY
+        sync: false          # a Render kérdezi – csak ott add meg, sehol máshol

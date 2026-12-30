@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belefér</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff6f8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>window.BELEFER_PUBLIC = false; window.BELEFER_API = "/api/analyze";</script>
+<link rel="icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Belefér">
+<link rel="apple-touch-icon" href="img/icon-512.png">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home" aria-label="Belefér – kezdőképernyő"><img class="logo" src="img/logo.png" alt=""><span>Belefér</span></button>
+  <div class="mode" id="modeBox" hidden>
+    <button id="mEletmod" aria-pressed="true">Életmód</button>
+    <button id="mDiab" aria-pressed="false">Diab</button>
+  </div>
+</header>
+
+<main id="app">
+  <section id="v-start" class="view">
+    <div class="hero">
+      <h1>Mi van a tányérodon?</h1>
+      <p>Fotózd le az ételt, ellenőrizd az adagokat, és nézd meg a becsült tápértéket.</p>
+    </div>
+    <div class="finder">
+      <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
+      <div class="plate"><img src="img/kifli.jpg" alt="Mintafotó: két kifli egy tányéron"></div>
+      <label class="shutter" for="camIn" aria-label="Fotó készítése"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label>
+    </div>
+    <input id="camIn" type="file" accept="image/*" capture="environment" hidden>
+    <input id="upIn" type="file" accept="image/*" hidden>
+    <label class="btn primary big-cta" for="camIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Fotó készítése</span></label>
+    <div class="alt">
+      <label for="upIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.5"/></svg><span>Kép feltöltése</span></label>
+      <button id="manual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h4L19 9l-4-4L5 15z"/><path d="M13 7l4 4"/></svg><span>Kézi bevitel</span></button>
+    </div>
+    <p class="fine ai">A fotókat mesterséges intelligencia elemzi. Elküldés előtt még megkérdezzük.</p>
+    <p class="fine ai credit-start">Mintafotó: Hu Totya, CC BY-SA 4.0, Wikimedia Commons</p>
+  </section>
+
+  <section id="v-foto" class="view" hidden>
+    <h1 class="h2">Mielőtt elküldöd</h1>
+    <img id="preview" alt="A kiválasztott ételfotó előnézete">
+    <div class="note">
+      <p><b>A fotót mesterséges intelligencia elemzi</b>, hogy ételeket és adagokat javasoljon. Elküldés előtt eltávolítjuk a kép metaadatait (például a helyadatot), és lekicsinyítjük. A Belefér a képet nem menti el és nem naplózza. Az elemzést külső AI-szolgáltató végzi; a részletek az adatkezelési tájékoztatóban. A javaslatokat utána te ellenőrzöd és javítod.</p>
+    </div>
+    <p id="aiMsg" class="warn" hidden></p>
+    <div class="actions">
+      <button class="btn primary" id="analyze">Elemzés indítása</button>
+      <button class="btn" id="cancelFoto">Mégse</button>
+    </div>
+  </section>
+
+  <section id="v-meal" class="view">
+    <div id="hero" class="mhead"><div class="thumb" id="thumb"></div><div class="mtext"><p id="demoTag" class="tag sim" hidden>Szimulált minta</p><h1 id="mealTitle"></h1><p id="mealDate" class="pdate"></p></div></div>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div id="question"></div>
+    <div class="eaten">
+      <span id="eatenLbl">Mennyit ettél meg belőle?</span>
+      <div class="chips" role="group" aria-labelledby="eatenLbl">
+        <button data-e="25">negyedét</button><button data-e="50">felét</button><button data-e="75">háromnegyedét</button><button data-e="100">az egészet</button>
+      </div>
+    </div>
+    <ul id="items" class="items"></ul>
+    <p id="empty" class="fine" hidden>Még nincs tétel. Adj hozzá egy ételt.</p>
+    <div class="disc">
+      <p>A tápértékek becslések. A fotón nem mindig látszik minden összetevő vagy az adag pontos mérete. Ellenőrizd a mennyiségeket és a csomagoláson szereplő adatokat.</p>
+      <p id="safety" hidden><b>Az értékek tájékoztató jellegűek. Ne használd őket inzulinadag vagy más kezelés meghatározására.</b></p>
+      <p class="fine">Források: USDA FoodData Central (SR Legacy, public domain), a csomagolásról beírt adatok, és tipikus házi receptek becslése. A darabtömegek becslések.</p>
+      <p class="fine" id="credit" hidden></p>
+    </div>
+  </section>
+
+  <section id="v-teszt" class="view" hidden>
+    <h1 class="h2">Ellenőrzések</h1>
+    <ul id="tests" class="tests"></ul>
+  </section>
+</main>
+
+<nav class="pill" id="bar" hidden>
+  <label for="camIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Új fotó</span></label>
+  <button id="addItem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Étel hozzáadása</span></button>
+  <button id="newMeal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></svg><span>Új tányér</span></button>
+</nav>
+
+<dialog id="sheet" class="sheet">
+  <form method="dialog" id="sheetForm">
+    <div class="sheetHead"><h2 id="sheetTitle">Étel hozzáadása</h2><button class="x" id="sheetClose" value="cancel" aria-label="Bezárás">×</button></div>
+    <div id="sheetBody"></div>
+  </form>
+</dialog>
+
+<script src="foods.js"></script>
+<script src="calc.js"></script>
+<script src="prompt.js"></script>
+<script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
